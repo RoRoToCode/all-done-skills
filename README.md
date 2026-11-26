@@ -128,3 +128,5 @@ licenses; this repository does **not** redistribute their binaries, libraries,
 or model weights. See each skill's `THIRD-PARTY.md`.
 
 The version history is kept in `CHANGELOG.md` (written in Chinese).
+
+> Issues opened here are **not guaranteed** to be answered. For best-effort contact: [RoRoToCode@gmail.com](mailto:RoRoToCode@gmail.com).
