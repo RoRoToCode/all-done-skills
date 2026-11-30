@@ -52,6 +52,9 @@ done
 ### 方式 C — 从克隆的仓库拷贝
 
 ```bash
+git clone https://github.com/RoRoToCode/all-done-skills.git
+cd all-done-skills
+
 # WorkBuddy（默认）
 cp -r <技能名>/ ~/.workbuddy/skills/<技能名>/
 
@@ -69,6 +72,7 @@ npx skills add RoRoToCode/all-done-skills --skill file-all-done
 npx skills add RoRoToCode/all-done-skills --skill '*'
 ```
 
+需要 Node.js 18+（npx 随 npm 自带），无需事先安装任何 npm 包。
 加 `-g` 安装到用户级目录，加 `-a <agent>` 指定目标智能体。
 CLI 会上报匿名安装次数，用于 skills.sh 的公开榜单。
 

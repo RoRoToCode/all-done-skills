@@ -60,6 +60,9 @@ done
 ### Option C — copy from a cloned repo
 
 ```bash
+git clone https://github.com/RoRoToCode/all-done-skills.git
+cd all-done-skills
+
 # WorkBuddy (default)
 cp -r <skill>/ ~/.workbuddy/skills/<skill>/
 
@@ -77,6 +80,7 @@ npx skills add RoRoToCode/all-done-skills --skill file-all-done
 npx skills add RoRoToCode/all-done-skills --skill '*'
 ```
 
+Requires Node.js 18+ (`npx` ships with npm); no prior npm install is needed.
 Add `-g` for a user-level install, or `-a <agent>` to choose the target agent.
 The CLI sends anonymous install counts, which is how skills appear on the
 skills.sh leaderboard.
