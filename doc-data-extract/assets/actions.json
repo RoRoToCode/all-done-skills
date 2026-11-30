@@ -18,7 +18,7 @@
         "转 md"
       ],
       "depends": [
-        "cli",
+        "pymupdf",
         "python-docx",
         "openpyxl",
         "python-pptx",
@@ -34,7 +34,7 @@
           "{{output}}"
         ]
       ],
-      "notes": "多格式统一抽取为 Markdown：PDF 优先走宿主 CLI，Office/HTML 走对应库，缺库时如实说明。",
+      "notes": "多格式统一抽取为 Markdown：PDF 走本机 PyMuPDF，Office/HTML 走对应库，缺库时如实说明。",
       "online": "https://roroto.com/tools/pdf-to-text/"
     },
     {
@@ -49,7 +49,7 @@
         "doc convert"
       ],
       "depends": [
-        "cli",
+        "pymupdf",
         "python-docx",
         "openpyxl",
         "python-pptx"
@@ -80,7 +80,7 @@
         "提取表格"
       ],
       "depends": [
-        "cli",
+        "pymupdf",
         "openpyxl",
         "python-docx"
       ],
@@ -94,7 +94,7 @@
           "{{output}}"
         ]
       ],
-      "notes": "PDF 优先用宿主 CLI -f table；Office 用对应库解析；每张表导出一个 CSV。合并单元格与跨页表为近似还原。",
+      "notes": "PDF 用本机 PyMuPDF 表格识别；Office 用对应库解析；每张表导出一个 CSV。合并单元格与跨页表为近似还原。",
       "online": "https://roroto.com/tools/pdf-to-excel/"
     },
     {
@@ -108,7 +108,7 @@
         "结构化抽取"
       ],
       "depends": [
-        "cli",
+        "pymupdf",
         "python-docx",
         "openpyxl",
         "python-pptx",
@@ -140,7 +140,7 @@
         "抽取表单"
       ],
       "depends": [
-        "cli",
+        "pymupdf",
         "python-docx",
         "openpyxl",
         "bs4"
@@ -171,7 +171,7 @@
         "doc structure"
       ],
       "depends": [
-        "cli",
+        "pymupdf",
         "python-docx",
         "openpyxl",
         "python-pptx",
@@ -203,7 +203,7 @@
         "抽取地址"
       ],
       "depends": [
-        "cli",
+        "pymupdf",
         "python-docx",
         "openpyxl",
         "python-pptx",
@@ -234,7 +234,7 @@
         "template extract"
       ],
       "depends": [
-        "cli",
+        "pymupdf",
         "python-docx",
         "openpyxl",
         "python-pptx",
@@ -266,7 +266,7 @@
         "批量提取"
       ],
       "depends": [
-        "cli",
+        "pymupdf",
         "python-docx",
         "openpyxl",
         "python-pptx",
@@ -299,7 +299,7 @@
         "全文检索"
       ],
       "depends": [
-        "cli",
+        "pymupdf",
         "python-docx",
         "openpyxl",
         "python-pptx",
@@ -331,7 +331,7 @@
         "compare docs"
       ],
       "depends": [
-        "cli",
+        "pymupdf",
         "python-docx",
         "openpyxl",
         "python-pptx",

@@ -22,7 +22,7 @@ called automatically**. See [About external references](#about-external-referenc
 |-------|--------|--------|-----------|
 | `ocr-workshop` | 5 | Images / scanned PDF → Markdown, JSON, table CSV, searchable PDF | `rapidocr-onnxruntime` or Tesseract, `pymupdf` |
 | `image-all-done` | 12 | Convert, compress, resize, crop, watermark, rotate, collage, background-remove, upscale, OCR, batch, strip EXIF | `Pillow`; optional `rembg`, `realesrgan` |
-| `doc-data-extract` | 11 | Docs → text/CSV, tables, fields, KV, entities, templates, structure, batch, search, diff | `python-docx`, `openpyxl`, `python-pptx`, `beautifulsoup4` |
+| `doc-data-extract` | 11 | Docs → text/CSV, tables, fields, KV, entities, templates, structure, batch, search, diff | `python-docx`, `openpyxl`, `python-pptx`, `beautifulsoup4`, `pymupdf` |
 | `archive-all-done` | 13 | Create, extract, list, test, add/remove, format convert, encrypt, split, merge, batch | none (7z/rar optional) |
 | `ai-prompt-reader` | 5 | Read prompt/seed/sampler/model back out of AI-generated images | none (stdlib) |
 | `text-all-done` | 7 | Encoding convert, normalize, line dedup, regex replace, diff, stats, split | none (stdlib) |
@@ -67,10 +67,9 @@ cp -r <skill>/ ~/.workbuddy/skills/<skill>/
 cp -r <skill>/ <agent-skills-dir>/<skill>/
 ```
 
-Restart the session after installing. **Note:** `doc-data-extract` calls the
-host `workbuddy-pdf` CLI for some PDF actions and needs a substitute on
-non-WorkBuddy agents (see Compatibility); the other 9 are pure standard-library
-/ pip. `file-all-done` is the cleanest — zero dependencies, no host coupling.
+Restart the session after installing. PDF handling uses local PyMuPDF / pypdf
+(`pip install pymupdf pypdf`); no host-specific CLI or environment variable is
+required. `file-all-done` is the cleanest — zero dependencies.
 
 ## Compatibility
 
@@ -79,10 +78,10 @@ that loads skills by reading `SKILL.md` can use them. They are designed and
 tested on WorkBuddy; on other agents the trigger keywords still load a skill,
 but you may need to invoke it explicitly.
 
-One skill — `doc-data-extract` — calls the host's `workbuddy-pdf` CLI for some
-PDF actions. On non-WorkBuddy agents, set the `WORKBUDDY_PDF` environment
-variable to any compatible PDF CLI, or simply skip those actions. Every other
-skill is pure standard-library / pip and runs wherever Python 3.10+ is available.
+All 10 skills run locally on Python 3.10+: PDF reading and conversion use
+PyMuPDF / pypdf, with optional local OCR engines. No host-specific component
+or environment variable is needed, and skills never call the network
+automatically.
 
 ## Self-check
 

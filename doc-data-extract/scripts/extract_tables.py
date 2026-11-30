@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """extract-tables: pull tables out of a document into per-table CSV files.
 
-PDF  -> host workbuddy-pdf CLI (-f table)
+PDF  -> local PyMuPDF table detector
 XLSX -> one CSV per sheet
 DOCX -> one CSV per table
 PPTX -> one CSV per table shape
@@ -125,9 +125,9 @@ def main():
                 if code == 0:
                     written = [str(x) for x in outdir.glob("**/*.csv")]
                 else:
-                    warnings.append("宿主 CLI 表格抽取失败（退出码 %d）" % code)
+                    warnings.append("本地表格抽取失败（退出码 %d）" % code)
             else:
-                warnings.append("缺宿主 PDF CLI，PDF 表格请改用在线替代")
+                warnings.append("缺 PyMuPDF，PDF 表格无法本地抽取；请安装后重试")
         except Exception as exc:  # noqa: BLE001
             warnings.append("PDF 表格抽取异常：%s" % exc)
     elif suffix in (".xlsx", ".xlsm"):

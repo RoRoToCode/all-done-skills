@@ -50,6 +50,7 @@ MODULE_NAMES = {
     "bs4": "bs4",
     "openpyxl": "openpyxl",
     "pypdf": "pypdf",
+    "pymupdf": "pymupdf",
     "lxml": "lxml",
 }
 
@@ -57,16 +58,12 @@ MODULE_NAMES = {
 def check_dependencies(names):
     missing = []
     for name in names:
-        if name == "cli":
-            try:
-                spec = importlib.util.spec_from_file_location(
-                    "pdf_cli_local", ROOT / "scripts" / "pdf_cli.py")
-                mod = importlib.util.module_from_spec(spec)
-                spec.loader.exec_module(mod)
-                if mod.command_prefix() is None:
-                    missing.append("cli (host workbuddy-pdf)")
-            except Exception:
-                missing.append("cli (host workbuddy-pdf)")
+        if name in ("cli", "pymupdf"):
+            # PDF 读取一律走本机 PyMuPDF；旧动作清单里的 "cli" 只是历史依赖名。
+            # PyMuPDF 新包暴露 pymupdf，旧包暴露 fitz，两者任一可用即可。
+            if (importlib.util.find_spec("pymupdf") is None
+                    and importlib.util.find_spec("fitz") is None):
+                missing.append("pymupdf (pip install pymupdf)")
         elif name in MODULE_NAMES:
             if importlib.util.find_spec(MODULE_NAMES[name]) is None:
                 missing.append("%s (pip install %s)" % (name, name))

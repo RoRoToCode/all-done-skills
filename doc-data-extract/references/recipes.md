@@ -10,7 +10,7 @@ python scripts/doc_convert.py page.html -o page.txt --to txt
 ```
 
 - 多格式统一入口在 `scripts/ingest.py`：`extract(path)` 返回 `{text, pages, warnings, format}`。
-- PDF 优先用宿主 `workbuddy-pdf` CLI，缺失时退化为 `pypdf`（版式较弱）。
+- PDF 优先用本机 PyMuPDF（`scripts/pdf_cli.py`），缺失时退化为 `pypdf`（版式较弱）。
 - Office / HTML 走对应库（python-docx / openpyxl / python-pptx / bs4），缺库时如实说明。
 - `doc-convert --to pdf` 需要本机浏览器或 Office，未实现，改用 pdf-workshop 或在线替代。
 
@@ -38,7 +38,7 @@ python scripts/template_extract.py 发票.pdf -o 发票.json --template tpl.json
 ```
 
 - `doc-structure` 按页输出 block（heading / paragraph / list / table / quote）+ `outline`，每块带 `page` 与 `index` 可回溯。标题识别为启发式：Markdown `#`、`第X章/节`、`一、`、`（一）`、`1.2.3`。
-- **PDF 的结构化看不到表格**：宿主 CLI 转 Markdown 会丢掉表格竖线，表格请用 `extract-tables`（走 `-f table`）单独抽取；脚本检测到该情况会在 `warnings` 里提示。
+- **PDF 的结构化看不到表格**：文本抽取会丢掉表格竖线，表格请用 `extract-tables`（走 PyMuPDF 表格识别）单独抽取；脚本检测到该情况会在 `warnings` 里提示。
 - `extract-entities` 类型：`date money percent email phone id_card uscc bank_account url org person address`，另可用 `--dict` 加自定义词典（每行 `词` 或 `词,类型`）。重叠冲突按 `id_card > uscc > email > url > phone > bank_account > date > percent > money > address > person > org` 保留，结果含页码、计数与上下文。
 - 人名与机构是**规则候选**：机构靠后缀（公司/银行/医院/大学…），人名靠「联系人/法定代表人」等线索与「先生/女士」称谓，可能漏抽或误抽，务必回看原文。
 
@@ -77,10 +77,9 @@ python scripts/doc_compare.py v1.docx v2.docx -o compare.json
 
 | 现象 | 原因 | 处理 |
 |---|---|---|
-| `cli_not_found` | 宿主 PDF 组件未就绪 | 等待或设置 `WORKBUDDY_PDF` / `WORKBUDDY_PDF_CLI_DIR` |
-| 退出码 69 | 后台下载未完成 | 已自动重试 3 次，仍失败说明组件未就绪 |
-| `ModuleNotFoundError` | 缺可选依赖 | `pip install python-docx openpyxl python-pptx beautifulsoup4 pypdf` |
-| PDF 表格为空 | 宿主 CLI 不可用 | 改用 `extract-tables` 在线替代或先装 pypdf |
+| 退出码 127 / `no_local_pdf_lib` | 本机缺 PyMuPDF | `python -m pip install pymupdf` |
+| `ModuleNotFoundError` | 缺可选依赖 | `python -m pip install pymupdf pypdf python-docx openpyxl python-pptx beautifulsoup4` |
+| PDF 表格为空 | 本机缺 PyMuPDF 或无框表 | 先装 PyMuPDF；无框表需人工核对 |
 | 结构里没有表格 | PDF 转 Markdown 丢竖线 | 用 `extract-tables` 单独抽，勿据此判断文档无表 |
 | 模板字段抓太多 | label 后无分隔 | 加 `patterns` 精确限定，或调整 `between` 的结束串 |
 | 抽取漏字 / 顺序乱 | 版面识别局限 | 回看原文档核对，必要时用 PDF 渲染图 |

@@ -15,7 +15,7 @@
 | --- | --- | --- | --- |
 | `ocr-workshop` | 5 | 图片/扫描 PDF 识别成 Markdown、JSON、表格 CSV，转可搜索 PDF | `rapidocr-onnxruntime`（或 Tesseract）、`pymupdf` |
 | `image-all-done` | 12 | 格式转换、压缩、改尺寸、裁剪、水印、旋转、拼图、抠图、放大、OCR、批量、清 EXIF | `Pillow`；可选 `rembg`、`realesrgan` |
-| `doc-data-extract` | 11 | 文档转文本/CSV、抽表格、字段、KV、实体、模板抽取、结构、批量、检索、比对 | `python-docx`、`openpyxl`、`python-pptx`、`beautifulsoup4` |
+| `doc-data-extract` | 11 | 文档转文本/CSV、抽表格、字段、KV、实体、模板抽取、结构、批量、检索、比对 | `python-docx`、`openpyxl`、`python-pptx`、`beautifulsoup4`、`pymupdf` |
 | `archive-all-done` | 13 | 压缩包创建、解压、列表、测试、增删、格式互转、加解密、分卷、合并、批量 | 无（7z 需 `py7zr`，rar 只读需 `rarfile`） |
 | `ai-prompt-reader` | 5 | 从 AI 生成的图片里反读提示词、种子、采样器、模型 | 无（纯标准库） |
 | `text-all-done` | 7 | 编码互转、规范化、按行去重、正则替换、diff、统计、切分 | 无（纯标准库） |
@@ -59,18 +59,18 @@ cp -r <技能名>/ ~/.workbuddy/skills/<技能名>/
 cp -r <技能名>/ <agent-skills-dir>/<技能名>/
 ```
 
-装完重启会话即可。**注意**：`doc-data-extract` 的部分 PDF 动作会调用宿主
-`workbuddy-pdf` CLI，非 WorkBuddy 环境需替代（见兼容性）；其余 7 个纯标准库 / pip。
-`file-all-done` 最干净——零依赖、无宿主耦合。
+装完重启会话即可。PDF 处理走本机 PyMuPDF / pypdf（`pip install pymupdf pypdf`），
+不依赖任何专用 CLI 或环境变量；各技能的可选依赖见对应 SKILL.md。
+`file-all-done` 最干净——零依赖。
 
 ## 兼容性
 
 `SKILL.md` 遵循开放的 Agent Skills 规范，任何按 `SKILL.md` 加载技能的 agent 都能用。
 在 WorkBuddy 上设计验证；其它 agent 触发词同样能加载，但可能需要显式调用。
 
-`doc-data-extract` 的部分 PDF 动作会调用宿主自带的 `workbuddy-pdf` CLI。
-非 WorkBuddy 环境设 `WORKBUDDY_PDF` 环境变量指向任意兼容 PDF CLI，或直接跳过那些动作即可。
-其余技能纯标准库 / pip，Python 3.10+ 即可运行。
+10 个技能均在本机运行：PDF 读取与转换使用 PyMuPDF / pypdf，OCR 使用可选的本地引擎；
+不依赖任何专用组件或环境变量，也不会自动联网。
+Python 3.10+ 即可，可选依赖按技能在 SKILL.md 中列明。
 
 ## 关于外部引用
 

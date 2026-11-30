@@ -5,7 +5,7 @@ extract(path) -> {"text": str, "pages": [{"page": int, "text": str}],
                    "warnings": [str], "format": str}
 
 Ingestion order per format:
-  PDF      -> host workbuddy-pdf CLI (pdf_cli) then pypdf fallback
+  PDF      -> local PyMuPDF (pdf_cli) then pypdf fallback
   DOCX     -> python-docx
   XLSX     -> openpyxl (one pseudo-page per sheet)
   PPTX     -> python-pptx (one pseudo-page per slide)
@@ -28,7 +28,7 @@ PAGE_MARK = re.compile(r"<!--\s*page\s+(\d+)\s*-->", re.IGNORECASE)
 
 def _pdf_text(path):
     warnings = []
-    # Host CLI first (best layout fidelity), mirroring pdf-workshop.
+    # Local PyMuPDF first (best layout fidelity), mirroring pdf-workshop.
     try:
         here = Path(__file__).resolve().parent
         spec = importlib.util.spec_from_file_location(
@@ -48,7 +48,7 @@ def _pdf_text(path):
                 return {"text": text, "pages": pages,
                         "warnings": warnings + w, "format": "pdf"}
     except Exception as exc:  # noqa: BLE001
-        warnings.append("host PDF CLI 不可用：%s" % exc)
+        warnings.append("本地 PDF 引擎不可用：%s" % exc)
 
     # pypdf fallback.
     if importlib.util.find_spec("pypdf") is not None:
@@ -57,11 +57,11 @@ def _pdf_text(path):
         pages = []
         for i, pg in enumerate(reader.pages, 1):
             pages.append({"page": i, "text": pg.extract_text() or ""})
-        warnings.append("PDF 走 pypdf 兜底（版式弱于宿主 CLI）")
+        warnings.append("PDF 走 pypdf 兜底（版式弱于 PyMuPDF）")
         return {"text": "\n".join(p["text"] for p in pages), "pages": pages,
                 "warnings": warnings, "format": "pdf"}
 
-    warnings.append("缺宿主 PDF CLI 与 pypdf，无法读取 PDF")
+    warnings.append("缺 PyMuPDF 与 pypdf，无法读取 PDF；请本地安装其一")
     return {"text": "", "pages": [], "warnings": warnings, "format": "pdf"}
 
 
