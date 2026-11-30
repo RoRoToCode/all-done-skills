@@ -17,21 +17,12 @@ name.
 | --- | --- |
 | `ai-prompt-reader.zip` | `ai-prompt-reader` |
 | `archive-all-done.zip` | `archive-all-done` |
-| `audio-all-done.zip` | `audio-all-done` |
-| `av-transcribe.zip` | `av-transcribe` |
 | `data-all-done.zip` | `data-all-done` |
 | `doc-data-extract.zip` | `doc-data-extract` |
-| `ebook-all-done.zip` | `ebook-all-done` |
 | `file-all-done.zip` | `file-all-done` |
 | `image-all-done.zip` | `image-all-done` |
 | `ocr-workshop.zip` | `ocr-workshop` |
-| `office-all-done.zip` | `office-all-done` |
-| `pdf-workshop.zip` | `pdf-workshop` |
-| `pipeline-all-done.zip` | `pipeline-all-done` |
-| `privacy-all-done.zip` | `privacy-all-done` |
 | `text-all-done.zip` | `text-all-done` |
-| `video-all-done.zip` | `video-all-done` |
-| `web-capture.zip` | `web-capture` |
 
 These packages were rebuilt from the clean source tree (no `__pycache__`,
 `*.pyc`, or test run-residue such as `ext.md` / `idx.json` / `.pdf-workshop`).
