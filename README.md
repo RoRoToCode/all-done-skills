@@ -67,6 +67,20 @@ cp -r <skill>/ ~/.workbuddy/skills/<skill>/
 cp -r <skill>/ <agent-skills-dir>/<skill>/
 ```
 
+### Option D — install with the skills CLI
+
+```bash
+# one skill
+npx skills add RoRoToCode/all-done-skills --skill file-all-done
+
+# all ten
+npx skills add RoRoToCode/all-done-skills --skill '*'
+```
+
+Add `-g` for a user-level install, or `-a <agent>` to choose the target agent.
+The CLI sends anonymous install counts, which is how skills appear on the
+skills.sh leaderboard.
+
 Restart the session after installing. PDF handling uses local PyMuPDF / pypdf
 (`pip install pymupdf pypdf`); no host-specific CLI or environment variable is
 required. `file-all-done` is the cleanest — zero dependencies.

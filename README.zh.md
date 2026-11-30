@@ -59,6 +59,19 @@ cp -r <技能名>/ ~/.workbuddy/skills/<技能名>/
 cp -r <技能名>/ <agent-skills-dir>/<技能名>/
 ```
 
+### 方式 D — 用 skills CLI 安装
+
+```bash
+# 安装单个技能
+npx skills add RoRoToCode/all-done-skills --skill file-all-done
+
+# 安装全部 10 个
+npx skills add RoRoToCode/all-done-skills --skill '*'
+```
+
+加 `-g` 安装到用户级目录，加 `-a <agent>` 指定目标智能体。
+CLI 会上报匿名安装次数，用于 skills.sh 的公开榜单。
+
 装完重启会话即可。PDF 处理走本机 PyMuPDF / pypdf（`pip install pymupdf pypdf`），
 不依赖任何专用 CLI 或环境变量；各技能的可选依赖见对应 SKILL.md。
 `file-all-done` 最干净——零依赖。
