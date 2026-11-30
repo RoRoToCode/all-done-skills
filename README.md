@@ -2,8 +2,8 @@
 
 **Local by default. No automatic uploads. Fails honestly.**
 
-A family of 8 local-first agent skills (77 actions) for documents, images,
-data, archives, and text. Every action is a pure-Python CLI that runs on your
+A family of 10 local-first agent skills (93 actions) for documents, images,
+data, archives, text, subtitles, and developer tasks. Every action is a pure-Python CLI that runs on your
 own machine — no files are uploaded, no cloud APIs are called by default, and
 when a dependency is missing the skill tells you exactly what to install
 instead of pretending it succeeded.
@@ -28,6 +28,8 @@ called automatically**. See [About external references](#about-external-referenc
 | `text-all-done` | 7 | Encoding convert, normalize, line dedup, regex replace, diff, stats, split | none (stdlib) |
 | `file-all-done` | 12 | Dir inventory/tree, find, bulk rename (dry-run by default), hash dedup, checksum, classify, size report, dir diff, metadata, safe copy | none (stdlib) |
 | `data-all-done` | 12 | CSV/TSV/JSON/NDJSON/XML/YAML/TOML/Markdown convert, validate, merge, filter, map, sort/dedup, profile, diff, schema, split, flatten | none (`PyYAML` optional) |
+| `av-subtitle-lite` | 5 | SRT/VTT/LRC/TXT/ASS conversion, shift, frame-rate retime, overlap/duration check, cleanup | none (stdlib) |
+| `dev-toolkit` | 11 | Base64, timestamps, UUID/tokens, URL encoding, passwords, JWT decode, ICO, colours, units, cron, regex | none (`Pillow` optional for ICO) |
 
 ## Install
 
@@ -38,17 +40,18 @@ the Releases page also ships one ready-made `.zip` per skill.
 
 ```bash
 VER=v1.4.1
-SKILL=file-all-done        # change to any of the 8 skill names
+SKILL=file-all-done        # change to any of the 10 skill names
 curl -L -o "$SKILL.zip" "https://github.com/RoRoToCode/all-done-skills/releases/download/$VER/$SKILL.zip"
 unzip -o "$SKILL.zip" -d ~/.workbuddy/skills/   # or your agent's skills dir
 ```
 
-### Option B — download all 8
+### Option B — download all 10
 
 ```bash
 VER=v1.4.1
-for s in ai-prompt-reader archive-all-done data-all-done doc-data-extract \
-         file-all-done image-all-done ocr-workshop text-all-done; do
+for s in ai-prompt-reader archive-all-done av-subtitle-lite data-all-done \
+         dev-toolkit doc-data-extract file-all-done image-all-done \
+         ocr-workshop text-all-done; do
   curl -L -o "$s.zip" "https://github.com/RoRoToCode/all-done-skills/releases/download/$VER/$s.zip"
   unzip -o "$s.zip" -d ~/.workbuddy/skills/
 done
@@ -66,7 +69,7 @@ cp -r <skill>/ <agent-skills-dir>/<skill>/
 
 Restart the session after installing. **Note:** `doc-data-extract` calls the
 host `workbuddy-pdf` CLI for some PDF actions and needs a substitute on
-non-WorkBuddy agents (see Compatibility); the other 7 are pure standard-library
+non-WorkBuddy agents (see Compatibility); the other 9 are pure standard-library
 / pip. `file-all-done` is the cleanest — zero dependencies, no host coupling.
 
 ## Compatibility

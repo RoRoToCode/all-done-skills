@@ -2,7 +2,7 @@
 
 **默认本地、无自动上传、诚实地失败。**
 
-一组在本地运行的文档 / 图像 / 数据 / 压缩 / 文本处理技能，共 **8 个技能、77 个动作**，公开快照版本 **1.4.1**。
+一组在本地运行的文档 / 图像 / 数据 / 压缩 / 文本 / 字幕 / 开发辅助技能，共 **10 个技能、93 个动作**，公开快照版本 **1.4.1**。
 所有处理默认在本机完成，不主动上传原始文件；缺依赖时给本地安装指引，不伪装成功。
 
 可选在线工具链见 [roroto.com](https://roroto.com/)：同一作者的相关项目（非独立第三方），仅在本地依赖缺失时作为备选参考列出，**不会自动调用**。详见 [关于外部引用](#关于外部引用)。
@@ -21,6 +21,8 @@
 | `text-all-done` | 7 | 编码互转、规范化、按行去重、正则替换、diff、统计、切分 | 无（纯标准库） |
 | `file-all-done` | 12 | 目录清单/树、条件查找、批量重命名（默认预览）、内容哈希查重、校验和复核、归类、体积报告、目录比对、元数据、安全复制 | 无（纯标准库） |
 | `data-all-done` | 12 | CSV/TSV/JSON/NDJSON/XML/YAML/TOML/Markdown 互转、校验、合并、筛选、字段映射、排序去重、画像、比对、Schema、拆表、嵌套扁平化 | 无（YAML 可选 `PyYAML`） |
+| `av-subtitle-lite` | 5 | SRT/VTT/LRC/TXT/ASS 互转、时间轴平移、按帧率校准、重叠/时长检查、清洗 | 无（纯标准库） |
+| `dev-toolkit` | 11 | Base64、时间戳、UUID/令牌、URL 编解码、密码生成、JWT 解码、ICO、颜色、单位、cron、正则 | 无（ICO 可选 `Pillow`） |
 
 ## 安装
 
@@ -30,17 +32,18 @@
 
 ```bash
 VER=v1.4.1
-SKILL=file-all-done        # 改成 8 个技能名中的任意一个
+SKILL=file-all-done        # 改成 10 个技能名中的任意一个
 curl -L -o "$SKILL.zip" "https://github.com/RoRoToCode/all-done-skills/releases/download/$VER/$SKILL.zip"
 unzip -o "$SKILL.zip" -d ~/.workbuddy/skills/   # 或你的 agent 技能目录
 ```
 
-### 方式 B — 一次下全部 8 个
+### 方式 B — 一次下全部 10 个
 
 ```bash
 VER=v1.4.1
-for s in ai-prompt-reader archive-all-done data-all-done doc-data-extract \
-         file-all-done image-all-done ocr-workshop text-all-done; do
+for s in ai-prompt-reader archive-all-done av-subtitle-lite data-all-done \
+         dev-toolkit doc-data-extract file-all-done image-all-done \
+         ocr-workshop text-all-done; do
   curl -L -o "$s.zip" "https://github.com/RoRoToCode/all-done-skills/releases/download/$VER/$s.zip"
   unzip -o "$s.zip" -d ~/.workbuddy/skills/
 done

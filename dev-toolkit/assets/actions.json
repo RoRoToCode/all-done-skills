@@ -1,0 +1,87 @@
+{
+  "format": 1,
+  "skill": "dev-toolkit",
+  "version": "1.0.0",
+  "display_name": "dev-toolkit",
+  "online_root": null,
+  "online_note": null,
+  "actions": [
+    {
+      "id": "dev-b64",
+      "name": "Base64 encode/decode",
+      "desc": "Encode text or a file to Base64, or decode Base64 back; URL-safe mode and file output supported.",
+      "deps": [],
+      "online": null
+    },
+    {
+      "id": "dev-ts",
+      "name": "Timestamp conversion",
+      "desc": "Convert Unix timestamps to dates and date strings back to timestamps; seconds or milliseconds, local or UTC.",
+      "deps": [],
+      "online": null
+    },
+    {
+      "id": "dev-uuid",
+      "name": "UUID and short ID generator",
+      "desc": "Generate batches of UUID v4, hex short IDs or URL-safe tokens with optional prefix.",
+      "deps": [],
+      "online": null
+    },
+    {
+      "id": "dev-urlcode",
+      "name": "URL encode/decode and parse",
+      "desc": "URL-encode or decode strings and parse query strings into a key/value table or JSON.",
+      "deps": [],
+      "online": null
+    },
+    {
+      "id": "dev-pwd",
+      "name": "Password generator",
+      "desc": "Generate strong random passwords with guaranteed character classes and configurable length.",
+      "deps": [],
+      "online": null
+    },
+    {
+      "id": "dev-jwt",
+      "name": "JWT decoder",
+      "desc": "Decode a JWT header and payload without verifying the signature, and print them as pretty JSON.",
+      "deps": [],
+      "online": null
+    },
+    {
+      "id": "dev-ico",
+      "name": "Image to ICO",
+      "desc": "Convert a PNG/JPG image to a multi-size Windows ICO file (requires local Pillow).",
+      "deps": [],
+      "online": null
+    },
+    {
+      "id": "dev-color",
+      "name": "Colour conversion",
+      "desc": "Convert between HEX, RGB and HSL and optionally print a complementary or triadic palette.",
+      "deps": [],
+      "online": null
+    },
+    {
+      "id": "dev-unit",
+      "name": "Unit conversion",
+      "desc": "Convert values across length, weight, area, data storage and temperature units.",
+      "deps": [],
+      "online": null
+    },
+    {
+      "id": "dev-cron",
+      "name": "Cron expression explainer",
+      "desc": "Explain a 5-field cron expression and list upcoming run times without external packages.",
+      "deps": [],
+      "online": null
+    },
+    {
+      "id": "dev-regex",
+      "name": "Regex tester",
+      "desc": "Test a regular expression against text or a file and report matches, spans and capture groups.",
+      "deps": [],
+      "online": null
+    }
+  ]
+}

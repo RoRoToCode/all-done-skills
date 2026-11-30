@@ -1,0 +1,45 @@
+{
+  "format": 1,
+  "skill": "av-subtitle-lite",
+  "version": "1.0.0",
+  "display_name": "Subtitle Toolkit Lite",
+  "online_root": null,
+  "online_note": null,
+  "actions": [
+    {
+      "id": "sub-convert",
+      "name": "Convert subtitle format",
+      "desc": "Convert SRT, VTT, LRC, TXT and ASS into each other while keeping the timings and line breaks",
+      "deps": [],
+      "online": null
+    },
+    {
+      "id": "sub-shift",
+      "name": "Shift the timeline",
+      "desc": "Move every cue forward or backward by a fixed number of seconds to fix a constant sync offset",
+      "deps": [],
+      "online": null
+    },
+    {
+      "id": "sub-retime",
+      "name": "Rescale for a frame rate change",
+      "desc": "Rescale all timings by a frame-rate ratio (23.976, 24, 25, 29.97) so subtitles stay in sync after a speed change",
+      "deps": [],
+      "online": null
+    },
+    {
+      "id": "sub-check",
+      "name": "Audit subtitles",
+      "desc": "Report overlaps, bad durations, empty cues, long lines and excessive reading speed, as text or JSON",
+      "deps": [],
+      "online": null
+    },
+    {
+      "id": "sub-clean",
+      "name": "Clean subtitles",
+      "desc": "Strip inline markup, tidy whitespace, drop empty cues and duplicates, cap lines per cue and remove overlaps",
+      "deps": [],
+      "online": null
+    }
+  ]
+}
