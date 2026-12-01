@@ -2,10 +2,10 @@
 name: "file-all-done"
 display_name: "文件全搞定"
 display_name_en: "Files, All Done"
-description: "Local file management toolkit - directory inventory and tree, name/size/date search, batch rename with dry-run, content-hash duplicate detection, sha256 checksums and verification, safe copy and classification by type or date, large/empty file reports, file metadata and two-directory comparison. Triggers include 文件全搞定 / 文件工具箱 / /file / 批量重命名 / 文件去重 / 查重复文件 / 目录清单 / 文件树 / 计算 sha256 / 校验文件 / 按类型整理 / 大文件 / 文件比对 / 安全复制. Pure stdlib, fully local, nothing uploaded, no per-step confirmation by default."
+description: "Use when the user asks to inventory or organize local files, find and report duplicate files, batch rename with a preview, generate or verify sha256 checksums, compare two directories, or report large and empty files. Pure-stdlib, fully local toolkit: directory inventory and tree, name/size/date search, content-hash dedupe, safe copy and classification by type or date, file metadata and directory diff. Nothing uploaded, no third-party packages, no delete or move of originals. Triggers: 文件全搞定 / 文件工具箱 / /file / 批量重命名 / 文件去重 / 查重复文件 / 目录清单 / 文件树 / 计算 sha256 / 校验文件 / 按类型整理 / 大文件 / 文件比对 / 安全复制 / file inventory / file tree / find duplicate files / sha256 checksum / verify checksum / organize by extension / batch rename / safe copy / large files report / empty files / directory compare."
 description_zh: "本机文件管理工具箱：目录清单与文件树 · 按名称/大小/时间查找 · 批量重命名（默认预览）· 内容哈希查重 · sha256/md5 校验与复核 · 按类型/日期归类 · 大文件与空文件报告 · 文件元数据 · 两目录比对 · 安全批量复制。说「文件全搞定」或输入 /file 即用，纯标准库零依赖，全程本地不上传，默认无需逐项确认（重名自动避让、绝不删除或移动原文件）。"
-description_en: "Local file management toolkit - inventory, tree, search, batch rename (dry-run by default), content-hash dedupe, sha256 checksums and verification, safe copy, classification by type/date, large/empty file reports, metadata and directory diff. Triggers: 文件全搞定 / /file / batch rename / duplicate files / checksum / organize by type. Pure stdlib, fully local, no per-step confirmation by default."
-version: "1.4.1"
+description_en: "Use when the user asks to inventory or organize local files, find duplicate files, batch rename, generate or verify sha256 checksums, compare directories, or report large and empty files. Pure stdlib, fully local: inventory, tree, search, dedupe (report only), dry-run rename, checksums and verification, safe copy, classification by type/date, metadata, directory diff. Triggers: 文件全搞定 / /file / batch rename / duplicate files / checksum / organize by type / file inventory / file tree / find duplicate files / verify checksum / safe copy / large files report / empty files / directory compare. No upload, no dependencies, no delete or move of originals."
+version: "1.4.2"
 agent_created: true
 ---
 
@@ -20,13 +20,55 @@ python scripts/actions.py list                  # 全部动作
 python scripts/actions.py list --json           # 机器可读清单
 python scripts/actions.py describe <id>         # 参数、依赖、备注
 python scripts/actions.py check                 # 解释器 + 依赖状态
-python scripts/actions.py run <id> --input <in> --output <out>
+python scripts/actions.py run <id> <in> -o <out>          # <in> 是位置参数，不是 --input
 python scripts/actions.py online <id>           # 在线替代（本技能一律返回「无」）
 ```
 
 `run` 把其余参数原样透传给 `scripts/<id 下划线>.py`；也可直接调用单个脚本。
+注意子脚本只认**位置参数**（如 `"C:\路径"`）与 `-o`/`--output`，不接受 `--input`。
 精细参数见 `references/recipes.md`；格式矩阵、退出码、依赖与排错见
 `references/toolchain.md`。动作清单的唯一数据源是 `assets/actions.json`。
+
+## 常见用法
+
+把 12 个动作串成一条完整流程；命令都在技能根目录执行，`<in>` 换成实际目录（含空格要加引号）。
+每一步默认只预览/只报告，不删除、不移动原文件。
+
+### 1. 先看目录里有什么
+
+```bash
+python scripts/actions.py run file-list "<in>" -o inventory.json --recursive
+python scripts/actions.py run file-size "<in>" --top 20 --min-mb 10
+```
+
+### 2. 找重复文件（只报告，不清理）
+
+```bash
+python scripts/actions.py run file-dedupe "<in>" -o dupes.json --recursive
+```
+
+### 3. 按类型归类（默认预览，确认后 --apply 才落盘）
+
+```bash
+python scripts/actions.py run file-organize "<in>" -o sorted --by ext
+python scripts/actions.py run file-organize "<in>" -o sorted --by ext --apply
+```
+
+### 4. 生成 sha256 清单并复核
+
+```bash
+python scripts/actions.py run file-hash "<in>" -o checksums.json --recursive
+python scripts/actions.py run file-verify checksums.json --root "<in>"
+```
+
+### 5. 批量改名（先预览，再落盘）
+
+```bash
+python scripts/actions.py run file-rename "<in>" --preview
+python scripts/actions.py run file-rename "<in>" --apply
+```
+
+完整参数与更多组合见 `references/recipes.md`。
 
 ## 动作 id
 
