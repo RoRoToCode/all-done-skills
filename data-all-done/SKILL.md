@@ -5,7 +5,7 @@ display_name_en: "Structured Data, All Done"
 description: "Local structured-data toolkit - convert between CSV/TSV/JSON/NDJSON/XML/YAML/TOML/Markdown tables, validate syntax and field consistency, merge, filter, select and rename fields, sort, deduplicate, profile fields, diff two tables, infer JSON Schema, split and flatten nested records. Triggers include 数据全搞定 / 数据工具箱 / /data / CSV 转 JSON / JSON 转 CSV / 表格转 Markdown / 合并表格 / 筛选数据 / 字段映射 / 数据校验 / 数据去重 / 字段统计 / 推断 schema / 嵌套 JSON 扁平化. Pure stdlib, fully local, nothing uploaded, no per-step confirmation by default."
 description_zh: "本机结构化数据工具箱：CSV/TSV/JSON/NDJSON/XML/YAML/TOML/Markdown 表格互转 · 语法与字段一致性校验 · 多表合并 · 条件筛选 · 字段选择与重命名 · 排序去重 · 字段画像 · 两表比对 · 推断 JSON Schema · 拆表 · 嵌套 JSON 扁平化。说「数据全搞定」或输入 /data 即用，纯标准库零依赖，全程本地不上传，默认无需逐项确认（输出不覆盖输入、重名自动避让）。"
 description_en: "Local structured-data toolkit - convert CSV/TSV/JSON/NDJSON/XML/YAML/TOML/Markdown tables, validate, merge, filter, select/rename fields, sort, dedupe, profile, diff, infer JSON Schema, split and flatten nested JSON. Triggers: 数据全搞定 / /data / csv to json / merge tables / filter rows / schema. Pure stdlib, fully local, no per-step confirmation by default."
-version: "1.4.1"
+version: "1.4.2"
 agent_created: true
 ---
 

@@ -5,7 +5,7 @@ display_name_en: "Images, All Done"
 description: "Local image toolkit — convert formats, compress, resize, crop, watermark, rotate, merge, remove background, upscale, OCR, batch process, strip metadata. Triggers include 图片全搞定 / 图像工具箱 / /img / 图片转格式 / 图片压缩 / 批量改尺寸 / 去背景 / 图片放大 / 图片转文字 / 加水印. All processing runs locally; nothing is uploaded."
 description_zh: "本机图片处理工具箱：格式互转 · 压缩 · 改尺寸 · 裁剪 · 水印 · 旋转 · 拼图 · 智能抠图 · 高清放大 · 文字识别 OCR（优先 RapidOCR，Tesseract 兜底）· 批量处理 · 清除 EXIF。说「图片全搞定」或输入 /img 即用，全程本地处理不上传。"
 description_en: "Local image toolkit — convert, compress, resize, crop, watermark, rotate, merge, background removal, upscale, OCR, batch, strip EXIF. Triggers: 图片全搞定 / /img / image convert / compress image / remove bg / upscale."
-version: "1.4.1"
+version: "1.4.2"
 agent_created: true
 ---
 

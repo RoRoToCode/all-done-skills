@@ -5,7 +5,7 @@ display_name_en: "OCR, All Done"
 description: "Turn images and scanned PDFs into searchable Markdown, plain text, structured JSON, table CSV, and searchable PDF with an invisible text layer. Five actions — image OCR, PDF OCR, batch OCR, table OCR, searchable PDF. Triggers include OCR / 文字识别 / 图片转文字 / 扫描件识别 / 截图识别 / 表格识别 / ocr-image / ocr-pdf. Local-first, no upload; document conversion and editing belong to pdf-workshop."
 description_zh: "图片与扫描件文字识别，输出 Markdown 全文、纯文本、带坐标置信度的 JSON、表格 CSV，以及保留原版式的可搜索 PDF（不可见文字层）。五个动作：单图识别 / PDF 识别 / 批量识别 / 表格识别 / 扫描件转可搜索 PDF。说「OCR」「文字识别」「图片转文字」「扫描件识别」即用；PDF 转换、合并、加水印等请走 pdf-workshop。"
 description_en: "OCR for images and scanned PDFs into Markdown, text, structured JSON and CSV tables. Five actions — image, PDF, batch, table and searchable PDF. Local-first; PDF conversion and editing live in pdf-workshop."
-version: "1.4.1"
+version: "1.4.2"
 agent_created: true
 ---
 

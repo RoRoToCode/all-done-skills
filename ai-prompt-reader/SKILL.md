@@ -5,7 +5,7 @@ display_name_en: "AI Prompt Reader"
 description: "Read the prompt, negative prompt, seed, sampler and model back out of an AI-generated image. Supports A1111 / Forge, ComfyUI, NovelAI, InvokeAI and generic JSON metadata in PNG / JPEG / WebP. Triggers include 提示词取回 / 反查提示词 / 这张图的提示词是什么 / 读出 seed / AI 图片参数 / /prompt / image prompt reader. Pure local, no pixel decoding, nothing uploaded. Optional third-party online tools must be opened by the user (see that site's own terms)."
 description_zh: "从 AI 生成的图片里把提示词、反向提示词、种子、采样器、模型读回来：认得 A1111 / Forge、ComfyUI、NovelAI、InvokeAI 写进文件里的元数据块，支持 PNG / JPEG / WebP。说「提示词取回」或输入 /prompt 即用，只读文件头几个字节，不解码像素、不主动联网；可选的第三方在线工具需用户主动打开（以该站点自身声明为准）。（共 5 项动作）"
 description_en: "Extract prompt / negative prompt / seed / sampler / model from AI images (A1111, ComfyUI, NovelAI, InvokeAI) in PNG / JPEG / WebP. Local only, no upload; optional third-party online tools must be opened by the user."
-version: "1.4.1"
+version: "1.4.2"
 agent_created: true
 ---
 

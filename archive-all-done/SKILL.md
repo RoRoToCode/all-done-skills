@@ -5,7 +5,7 @@ display_name_en: "Archives, All Done"
 description: "Local archive toolkit — create, extract, list, verify, add/remove entries, convert between zip/tar/tar.gz/tar.bz2/tar.xz/gz/bz2/xz, password-protect, split volumes, merge, batch, inspect stats. Triggers include 压缩包全搞定 / 压缩工具箱 / /arc / 解压 / 压缩文件 / 打包 / 分卷压缩 / 加密压缩 / 合并压缩包 / 压缩包转格式 / 查看压缩包 / 校验压缩包 / 批量解压. Runs fully local on Python stdlib with no upload; no per-step confirmation by default."
 description_zh: "本机压缩包工具箱：创建 · 解压 · 看清单 · 完整性校验 · 追加/删除条目 · zip 与 tar 系列格式互转 · 加密压缩/带密码解压 · 分卷压缩 · 合并分卷 · 批量压缩解压 · 包信息统计。说「压缩包全搞定」或输入 /arc 即用。纯 Python 标准库可跑通全部 13 项动作，全程本地不上传，默认无需逐项确认。"
 description_en: "Local archive toolkit — create, extract, list, test, add/remove entries, convert zip/tar/tgz/tbz2/txz/gz/bz2/xz, encrypt/decrypt, split/merge volumes, batch, inspect. Triggers: 压缩包全搞定 / /arc / unzip / zip files / split archive / password zip / batch extract. Pure stdlib, fully local, no per-step confirmation by default."
-version: "1.4.1"
+version: "1.4.2"
 agent_created: true
 ---
 
