@@ -8,7 +8,7 @@ the session.
 > per skill). The zips are convenience packages for agents that install skills
 > by dropping a folder — they contain exactly the same files.
 
-## File → skill map (v1.4.1)
+## File → skill map (v1.4.3)
 
 Each asset is named after its skill; the folder **inside** the zip is the same
 name.

@@ -15,7 +15,9 @@ import ingest  # noqa: E402
 
 FIELD_PATTERNS = {
     "general": {
-        "date": r"(?:20\d{2}[-/年]\d{1,2}[-/月]\d{1,2}日?)",
+        # ISO / Chinese, US MM/DD/YYYY, and English month names both orders.
+        # Use [ \t] not \s so a label cannot match across a line break.
+        "date": r"(?:20\d{2}[-/年]\d{1,2}[-/月]\d{1,2}日?|\d{1,2}/\d{1,2}/20\d{2}|(?i:(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?[ \t]+\d{1,2}(?:st|nd|rd|th)?,?[ \t]+20\d{2}|\d{1,2}(?:st|nd|rd|th)?[ \t]+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\.?,?[ \t]+20\d{2}))",
         "money": r"(?:[¥￥$]\s?\d[\d,]*(?:\.\d+)?\s?(?:万元|亿元|元)?|\d[\d,]*(?:\.\d+)?\s?(?:万元|亿元|元))",
         "percent": r"[+-]?\d+(?:\.\d+)?\s?%",
         "email": r"[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}",
@@ -37,11 +39,13 @@ FIELD_PATTERNS = {
         "yoy": r"(?:同比|YoY)[^\n]{0,12}?([+-]?\d+(?:\.\d+)?\s?%)",
     },
     "invoice": {
-        "invoice_no": r"(?:发票号码|发票号)[：:\s]*([0-9A-Za-z\-]{6,30})",
-        "amount": r"(?:价税合计|金额|合计)[^\n]{0,20}?([¥￥]?\s?\d[\d,]*(?:\.\d+)?\s?(?:元)?)",
-        "seller": r"(?:销售方|开票方|售方)[（(]?[^：:\n]{0,20}[）)]?[：:]\s*([^\n，,；;]{2,40})",
-        "buyer": r"(?:购买方|购方)[（(]?[^：:\n]{0,20}[）)]?[：:]\s*([^\n，,；;]{2,40})",
-        "tax_no": r"(?:纳税人识别号|税号)[：:\s]*([0-9A-Za-z]{15,20})",
+        # English aliases use [ \t] (not \s) after the label so a bare
+        # "INVOICE" heading cannot swallow the next line as its value.
+        "invoice_no": r"(?i)(?:发票号码|发票号|(?:invoice|bill)[ \t]*(?:no\.?|number|#)?)[：: \t#]*([0-9A-Za-z][0-9A-Za-z\-]{4,29})",
+        "amount": r"(?i)(?:价税合计|金额|合计|total(?:[ \t]+due)?|amount[ \t]+due|balance[ \t]+due)[^\n]{0,20}?([¥￥$]?[ \t]?\d[\d,]*(?:\.\d+)?[ \t]?(?:万元|亿元|元)?)",
+        "seller": r"(?i)(?:销售方|开票方|售方|sold[ \t]+by|vendor)[（(]?[^：:\n]{0,20}[）)]?[：:][ \t]*([^\n，,；;]{2,40})",
+        "buyer": r"(?i)(?:购买方|购方|bill[ \t]+to|billed[ \t]+to|sold[ \t]+to)[（(]?[^：:\n]{0,20}[）)]?[：:][ \t]*([^\n，,；;]{2,40})",
+        "tax_no": r"(?i)(?:纳税人识别号|税号|tax[ \t]*id|vat(?:[ \t]*(?:no|number))?)[：: \t]*([0-9A-Za-z][0-9A-Za-z\-]{5,19})",
     },
 }
 

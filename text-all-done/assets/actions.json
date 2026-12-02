@@ -1,7 +1,7 @@
 {
   "format": "text-all-done/actions-v1",
   "skill": "text-all-done",
-  "version": "1.4.1",
+  "version": "1.4.3",
   "display_name": "文本全搞定",
   "online_root": null,
   "online_note": "本技能不提供第三方在线替代方案，所有动作 online 均为 null；依赖缺失时只给本地安装指引，原始文件不上传任何云端或第三方服务器。",

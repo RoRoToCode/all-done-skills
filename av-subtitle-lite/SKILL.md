@@ -3,7 +3,7 @@ name: "av-subtitle-lite"
 display_name: "字幕工具箱 Lite"
 display_name_en: "Subtitle Toolkit Lite"
 description: "Local subtitle toolkit — convert between SRT, VTT, LRC, TXT and ASS, shift all cues by a fixed offset, rescale timings by frame rate (23.976/24/25/29.97), check overlaps and bad durations, and clean inline markup and duplicates. Triggers include 字幕工具箱 / 字幕转换 / /sub / SRT转VTT / 字幕平移 / 时间轴校准 / 字幕检查 / 字幕清洗. Pure standard library, runs entirely locally, nothing is uploaded."
-version: "1.0.0"
+version: "1.4.3"
 agent_created: true
 ---
 

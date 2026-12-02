@@ -5,7 +5,7 @@ display_name_en: "Text, All Done"
 description: "Local text toolkit — encoding detection and conversion, newline and whitespace normalisation, line de-duplication, regex find-and-replace, unified diff, statistics with word/character frequency, and splitting large files by lines, characters or bytes. Triggers include 文本全搞定 / 文本工具箱 / /text / 转编码 / GBK转UTF-8 / 乱码 / 文本去重 / 批量替换 / 文本比对 / diff / 文本切分 / 字数统计. Pure standard library, runs entirely locally, nothing is uploaded. No per-step confirmation by default: no prompts, non-destructive output naming."
 description_zh: "本机文本工具箱：编码嗅探与互转（UTF-8/GBK/GB18030/BIG5/UTF-16）· 换行与空白规范化 · 按行去重 · 正则批量替换 · 两文件 diff · 字数与词频统计 · 按行/字符/字节切分大文件。说「文本全搞定」或输入 /text 即用，纯标准库零依赖，全程本地不上传；默认无需逐项确认（不逐项确认、产物重名自动避让、输出不覆盖输入）。（共 7 项动作）"
 description_en: "Local text toolkit — encoding detection/conversion (UTF-8, GBK, GB18030, BIG5, UTF-16), newline and whitespace normalisation, line de-duplication, regex replace, unified diff, text statistics with word and character frequency, and splitting by lines/characters/bytes. Triggers: 文本全搞定 / /text / encoding convert / garbled text / dedupe lines / find and replace / diff / split text. Standard library only, no per-step confirmation."
-version: "1.4.1"
+version: "1.4.3"
 agent_created: true
 ---
 

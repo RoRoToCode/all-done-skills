@@ -62,7 +62,7 @@ The CLI sends anonymous install counts, which is how skills appear on the
 ### Option B — download a single skill zip
 
 ```bash
-VER=v1.4.2
+VER=v1.4.3
 SKILL=file-all-done        # change to any of the 10 skill names
 curl -L -o "$SKILL.zip" "https://github.com/RoRoToCode/all-done-skills/releases/download/$VER/$SKILL.zip"
 unzip -o "$SKILL.zip" -d ~/.workbuddy/skills/   # or your agent's skills dir
@@ -71,7 +71,7 @@ unzip -o "$SKILL.zip" -d ~/.workbuddy/skills/   # or your agent's skills dir
 ### Option C — download all 10
 
 ```bash
-VER=v1.4.2
+VER=v1.4.3
 for s in ai-prompt-reader archive-all-done av-subtitle-lite data-all-done \
          dev-toolkit doc-data-extract file-all-done image-all-done \
          ocr-workshop text-all-done; do

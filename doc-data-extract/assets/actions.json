@@ -1,7 +1,7 @@
 {
   "format": "doc-data-extract/actions-v1",
   "skill": "doc-data-extract",
-  "version": "1.4.1",
+  "version": "1.4.3",
   "display_name": "文档数据抽取",
   "online_root": "https://roroto.com",
   "online_note": "仅当 roroto.com 确有对应工具页时，actions.py online <id> 才给出第三方在线替代链接；该站没有对应工具的动作 online 为 null，依赖缺失时只给本地安装指引。第三方站点的运行方式与隐私政策以它自身声明为准，本技能不作担保。",

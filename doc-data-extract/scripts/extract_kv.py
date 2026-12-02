@@ -10,12 +10,18 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ingest  # noqa: E402
 
 # Matches:  键：值   键: 值   键=值   Key: Value   （同一行）
+# Key may contain internal spaces (e.g. "Invoice Number:", "Bill To").
+# The first character must still be a CJK char, ASCII letter/digit or common
+# punctuation, so a prose line cannot be turned into a bogus key.
+_KV_START = r"[\u4e00-\u9fffA-Za-z0-9_．.（）()\-\/]"
+_KV_REST = r"[\u4e00-\u9fffA-Za-z0-9_．.（）()\-\/ \t]{0,39}?"
+
 KV = re.compile(
-    r"^\s*([\u4e00-\u9fffA-Za-z0-9_．.（）()\-\/]{1,30})"
-    r"[\s]*[:：=][\s]*(.+?)\s*$")
+    r"^\s*(" + _KV_START + _KV_REST + r")"
+    r"[\t ]*[:：=][\t ]*(.+?)\s*$")
 # Loose fallback: key and value separated by two or more spaces/tabs.
 KV_LOOSE = re.compile(
-    r"^([\u4e00-\u9fffA-Za-z0-9_．.（）()\-\/]{1,30})"
+    r"^(" + _KV_START + _KV_REST + r")"
     r"[\t ]{2,}(.+?)\s*$")
 
 

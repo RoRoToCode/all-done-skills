@@ -5,7 +5,7 @@ display_name_en: "OCR, All Done"
 description: "Turn images and scanned PDFs into searchable Markdown, plain text, structured JSON, table CSV, and searchable PDF with an invisible text layer. Five actions — image OCR, PDF OCR, batch OCR, table OCR, searchable PDF. Triggers include OCR / 文字识别 / 图片转文字 / 扫描件识别 / 截图识别 / 表格识别 / ocr-image / ocr-pdf. Local-first, no upload; document conversion and editing belong to pdf-workshop."
 description_zh: "图片与扫描件文字识别，输出 Markdown 全文、纯文本、带坐标置信度的 JSON、表格 CSV，以及保留原版式的可搜索 PDF（不可见文字层）。五个动作：单图识别 / PDF 识别 / 批量识别 / 表格识别 / 扫描件转可搜索 PDF。说「OCR」「文字识别」「图片转文字」「扫描件识别」即用；PDF 转换、合并、加水印等请走 pdf-workshop。"
 description_en: "OCR for images and scanned PDFs into Markdown, text, structured JSON and CSV tables. Five actions — image, PDF, batch, table and searchable PDF. Local-first; PDF conversion and editing live in pdf-workshop."
-version: "1.4.1"
+version: "1.4.3"
 agent_created: true
 ---
 
@@ -47,7 +47,7 @@ python scripts/actions.py online <id>       # 对应的在线工具
 ## 约束
 
 - 只做识别，不做转换与编辑：PDF 转 Word / 合并 / 拆分 / 水印走 `pdf-workshop`；已有文字层的 PDF 直接抽文字也走 `pdf-workshop` 的 `pdf-extract`，不要白跑 OCR。
-- 引擎优先级 RapidOCR > Tesseract；缺引擎先 `python scripts/bootstrap.py install --ocr`，不要直接 `pip install rapidocr-onnxruntime`（会去拉 44MB 的 opencv-python，慢网必卡）。
+- 引擎优先级 RapidOCR > Tesseract；识别前先跑 `python scripts/actions.py engines`（或 `--dry-run`）确认本机引擎可用，再做真实识别。缺引擎先 `python scripts/bootstrap.py install --ocr`，不要直接 `pip install rapidocr-onnxruntime`（会去拉 44MB 的 opencv-python，慢网必卡）。缺引擎属于环境限制，不要报成「部分成功」或技能故障。
 - 结果必须带证据：告警（缺语言包、渲染失败、低置信度）要写进结论，不要把识别失败说成「空白页」。
 - 输出不得覆盖输入；批量任务每份文档一个子目录；PDF 密码只经参数传入，不写日志、manifest 或回答。
 - 扫描件倾斜、噪点、印章遮挡会掉准确率；涉及合同、证件、财务数字，务必人工复核。

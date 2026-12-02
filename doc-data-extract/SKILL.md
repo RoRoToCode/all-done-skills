@@ -5,7 +5,7 @@ display_name_en: "Document Data Extract"
 description: "Local multi-format document processing and structured data extraction. Ingest PDF / Word / Excel / PPT / HTML / Markdown / CSV / TXT, then extract text, tables, fields, key-value pairs, layout structure, named entities and template-defined values, run cross-document search and comparison, and export to Markdown / CSV / XLSX / JSON. Triggers include 文档数据抽取 / 文档处理 / 数据抽取 / 字段抽取 / 表格抽取 / 实体抽取 / 模板抽取 / 版面结构化 / 跨文档检索 / 文档对比 / doc extract / extract fields."
 description_zh: "本机多格式文档处理与结构化数据抽取：读取 PDF / Word / Excel / PPT / HTML / Markdown / CSV / TXT，抽取正文、表格、字段、键值对、版面结构与命名实体，支持模板化抽取、跨文档检索与对比，导出 Markdown / CSV / XLSX / JSON。说「文档数据抽取」或输入 /doc 即用，全程本地处理不上传。"
 description_en: "Local multi-format document processing and structured data extraction — text, tables, fields, key-value, layout structure, entities, template extraction, cross-document search/compare, export to MD/CSV/XLSX/JSON."
-version: "1.4.1"
+version: "1.4.3"
 agent_created: true
 ---
 

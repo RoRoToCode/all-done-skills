@@ -60,7 +60,7 @@ CLI 会回传匿名安装计数——这就是技能出现在 [skills.sh 榜单]
 ### 方式 B — 下载单个技能 zip
 
 ```bash
-VER=v1.4.2
+VER=v1.4.3
 SKILL=file-all-done        # 换成 10 个技能中的任意一个
 curl -L -o "$SKILL.zip" "https://github.com/RoRoToCode/all-done-skills/releases/download/$VER/$SKILL.zip"
 unzip -o "$SKILL.zip" -d ~/.workbuddy/skills/   # 或其他 agent 的 skills 目录
@@ -69,7 +69,7 @@ unzip -o "$SKILL.zip" -d ~/.workbuddy/skills/   # 或其他 agent 的 skills 目
 ### 方式 C — 下载全部 10 个
 
 ```bash
-VER=v1.4.2
+VER=v1.4.3
 for s in ai-prompt-reader archive-all-done av-subtitle-lite data-all-done \
          dev-toolkit doc-data-extract file-all-done image-all-done \
          ocr-workshop text-all-done; do

@@ -3,7 +3,7 @@ name: "dev-toolkit"
 display_name: "开发者工具箱"
 display_name_en: "Developer Toolkit"
 description: "Local developer toolkit — Base64 encode/decode, Unix timestamp conversion, UUID and token generation, URL encoding and query parsing, strong password generation, JWT header/payload decode (no signature verification), PNG/JPG to multi-size ICO, HEX/RGB/HSL colour conversion, unit conversion, cron expression explanation and regex testing. Triggers include 开发者工具箱 / /dev / Base64 / 时间戳 / UUID / 密码生成 / JWT解码 / 生成ICO / 颜色转换 / 单位换算 / cron / 正则测试. Pure standard library, runs entirely locally, nothing is uploaded."
-version: "1.0.0"
+version: "1.4.3"
 agent_created: true
 ---
 

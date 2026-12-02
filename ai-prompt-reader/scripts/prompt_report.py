@@ -48,6 +48,8 @@ def render(path, meta, info, max_chars=0):
 
     if not info["tool"]:
         lines.append("  未识别到 AI 生成参数。")
+        lines.append("  执行成功：退出码 3 表示文件可读但没有可识别的 AI 参数，")
+        lines.append("  这是预期结果，不是失败。")
         lines.extend(_hints(meta))
         return "\n".join(lines)
 
