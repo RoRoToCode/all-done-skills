@@ -1,6 +1,6 @@
 # Publish to GitHub
 
-This repository is already committed and tagged (`main` @ `v1.4.1`). The 17
+This repository is already committed and tagged (`main` @ `v1.4.2`). The 10
 release packages (`*.zip`) are excluded from git on purpose — they are meant
 to be attached to a GitHub **Release**, not stored in the repo tree.
 
@@ -20,11 +20,11 @@ cd /f/skills
 gh repo create RoRoToCode/all-done-skills --public --source . --remote origin --push
 
 # 2) Push the version tag (Release is built on it)
-git push origin v1.4.1
+git push origin v1.4.2
 
-# 3) Create the Release and attach all 17 packages
-gh release create v1.4.1 \
-  --title "All Done Skills v1.4.1" \
+# 3) Create the Release and attach all 10 packages
+gh release create v1.4.2 \
+  --title "All Done Skills v1.4.2" \
   --notes-file RELEASE_NOTES.md \
   *.zip
 ```
@@ -38,18 +38,18 @@ already exists, skip step 1 and just `git remote add origin <url>` then push.
 cd /f/skills
 git remote add origin https://github.com/RoRoToCode/all-done-skills.git
 git push -u origin main
-git push origin v1.4.1
+git push origin v1.4.2
 ```
 
 Then on github.com → open the repo → **Releases → New release** → choose tag
-`v1.4.1` → title `All Done Skills v1.4.1` → paste `RELEASE_NOTES.md` content
-into the notes → **drag the 17 `*.zip` files** into the attachments → publish.
+`v1.4.2` → title `All Done Skills v1.4.2` → paste `RELEASE_NOTES.md` content
+into the notes → **drag the 10 `*.zip` files** into the attachments → publish.
 
 ## What gets published
 
-- **Repo tree** — 17 skill folders + `README.md`, `README.zh.md`, `LICENSE`,
-  `CHANGELOG.md`, `RELEASE_NOTES.md`, `PUBLISH.md`, `.gitignore` (321 files).
-- **Release `v1.4.1`** — 17 clean, skill-named `.zip` packages, each containing
+- **Repo tree** — 10 skill folders + `README.md`, `README.zh.md`, `LICENSE`,
+  `CHANGELOG.md`, `RELEASE_NOTES.md`, `PUBLISH.md`, `.gitignore` (180 files).
+- **Release `v1.4.2`** — 10 clean, skill-named `.zip` packages, each containing
   the skill folder (no `__pycache__`, `*.pyc`, or test run-residue).
 
 ## Notes
